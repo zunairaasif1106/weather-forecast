@@ -1,0 +1,410 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    background: url("https://images.unsplash.com/photo-1504608524841-42fe6f032b4b") center/cover no-repeat;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(255,255,255,0.08), rgba(0,0,0,0.75));
+    backdrop-filter: blur(2px);
+}
+
+.section-1 {
+    width: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.section-1 {
+    padding: 40px;
+}
+
+.section-card {
+    width: 100%;
+    border-radius: 32px;
+    padding: 42px 28px;
+
+    background: linear-gradient(135deg, #6b46c1, #9f7aea);
+    color: #fff;
+    text-align: center;
+
+    box-shadow: 0 30px 80px rgba(99,102,241,0.25);
+    transition: 0.3s ease;
+}
+
+.section-card:hover {
+    transform: translateY(-6px) scale(1.02);
+}
+
+.section-graphic {
+    font-size: 70px;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.3));
+}
+
+.section-card h1 {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.section-card .section-forcast {
+    font-size: 18px;
+    opacity: 0.9;
+    margin-bottom: 26px;
+}
+
+.section-card .start-btn {
+    display: inline-block;
+    cursor: pointer;
+    padding: 12px 36px;
+    border-radius: 999px;
+
+    background: linear-gradient(135deg, #ffd166, #ffb703);
+    color: #1b1b1b;
+    font-weight: 700;
+
+    box-shadow: 0 15px 40px rgba(255,209,102,0.25);
+    transition: all 0.25s ease;
+}
+
+.section-card .start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 25px 60px rgba(255,209,102,0.35);
+}
+
+
+
+.container {
+    width: 380px;
+    min-height: 540px;
+    padding: 26px;
+
+    border-radius: 32px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(22px) saturate(150%);
+
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 30px 90px rgba(0,0,0,0.65);
+
+    color: #fff;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0 18px 0;
+}
+
+.search input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.08);
+
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    outline: none;
+}
+
+.search button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #ffffff, #e6eef9);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    transition: 0.25s ease;
+}
+
+.search button:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+.card {
+    padding: 20px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* removed unused .card-top (not present in markup) */
+
+.city h2 {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.city .desc {
+    font-size: 13px;
+    opacity: 0.8;
+    text-transform: capitalize;
+}
+
+.temp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.temp img {
+    width: 78px;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+}
+
+.temp h1 {
+    font-size: 46px;
+    font-weight: 800;
+}
+
+.temp h1 span {
+    font-size: 18px;
+    margin-left: 4px;
+    opacity: 0.9;
+}
+
+.card-stats {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.card-stats > div {
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+
+    transition: 0.3s ease;
+}
+
+.card-stats > div:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.05);
+}
+
+.card-stats strong {
+    font-size: 12px;
+    opacity: 0.75;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.card-stats span {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+@media (max-width: 520px) {
+    .container {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+        border-radius: 24px;
+    }
+
+    .section-card {
+        width: 100%;
+        padding: 26px 18px;
+        border-radius: 24px;
+    }
+
+    .section-card h1 {
+        font-size: 28px;
+    }
+
+    .section-forcast {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .section-graphic {
+        font-size: 48px;
+        margin-bottom: 12px;
+    }
+
+    .search {
+        gap: 8px;
+    }
+
+    .search input {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .search button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .card {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .temp {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+
+    .temp img {
+        width: 60px;
+    }
+
+    .temp h1 {
+        font-size: 34px;
+    }
+
+    .temp h1 span {
+        font-size: 16px;
+    }
+
+    .card-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .card-stats > div {
+        padding: 8px;
+    }
+
+    .card-stats strong {
+        font-size: 10px;
+    }
+
+    .card-stats span {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    /* removed unused .search-input */
+    .section-card {
+        padding: 22px 14px;
+        border-radius: 22px;
+    }
+
+    .section-card h1 {
+        font-size: 24px;
+    }
+
+    .section-forcast {
+        font-size: 13px;
+        margin-bottom: 14px;
+    }
+
+    .section-graphic {
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    .search input {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .search button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .temp h1 {
+        font-size: 28px;
+    }
+
+    .temp img {
+        width: 52px;
+    }
+
+    .card-stats {
+        gap: 4px;
+    }
+
+    .card-stats strong {
+        font-size: 9px;
+    }
+
+    .card-stats span {
+        font-size: 12px;
+    }
+}
+@media (max-width: 300px) {
+    .container {
+        width: 95%;
+        padding: 14px;
+    }
+
+    .section-card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .section-card h1 {
+        font-size: 22px;
+    }
+
+    .section-forcast {
+        font-size: 12px;
+    }
+
+    .section-graphic {
+        font-size: 40px;
+    }
+
+    .search input {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .search button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .temp h1 {
+        font-size: 28px;
+    }
+
+    .temp img {
+        width: 52px;
+    }
+
+    .card-stats {
+        gap: 4px;
+    }
+
+    .card-stats strong {
+        font-size: 9px;
+    }
+
+    .card-stats span {
+        font-size: 12px;
+    }
+}
